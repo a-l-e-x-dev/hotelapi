@@ -1,0 +1,41 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1
+      author: ai-assistant
+      changes:
+        - createTable:
+            tableName: hotel
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: name
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: description
+                  type: varchar(1000)
+              - column:
+                  name: address
+                  type: varchar(500)
+              - column:
+                  name: phone
+                  type: varchar(50)
+
+  - changeSet:
+      id: 2
+      author: ai-assistant
+      changes:
+        - insert:
+            tableName: hotel
+            columns:
+              - column: {name: name, value: "DoubleTree by Hilton Minsk"}
+              - column: {name: description, value: "The DoubleTree by Hilton Hotel Minsk offers 193 luxurious rooms in the Belorussian capital and stunning views of Minsk city from the hotel's 20th floor ..."}
+              - column: {name: address, value: "9 Pobediteley Avenue, Minsk, 220004, Belarus"}
+              - column: {name: phone, value: "+375 17 309-80-00"}
